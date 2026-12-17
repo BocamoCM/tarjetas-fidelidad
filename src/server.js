@@ -96,6 +96,7 @@ async function start() {
   await migrate();
   await ensureAdmin();
   if (process.env.SEED_DEMO === 'true') await require('./seed').seedDemo();
+  await require('./negocio').provisionAll();
   app.listen(PORT, () => console.log(`Fideliza escuchando en http://localhost:${PORT}`));
 }
 

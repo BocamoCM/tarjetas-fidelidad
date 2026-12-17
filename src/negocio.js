@@ -21,19 +21,18 @@ function findFile(dir, base) {
   return null;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  const dir = args.find((a) => !a.startsWith('--'));
-  const staffIdx = args.indexOf('--personal');
-  const staffEmail = staffIdx >= 0 ? String(args[staffIdx + 1] || '').toLowerCase() : null;
-  if (!dir) throw new Error('Uso: node src/negocio.js negocios/<carpeta> [--personal email]');
-
+/**
+ * Aplica una carpeta de negocio. Con onlyIfMissing no toca un negocio que ya exista
+ * (así los cambios hechos desde el panel no se pierden al reiniciar).
+ */
+async function applyFolder(dir, { staffEmail = null, onlyIfMissing = false } = {}) {
   const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'negocio.json'), 'utf8'));
   if (!/^[a-z0-9-]{2,40}$/.test(cfg.slug || '')) throw new Error('slug inválido en negocio.json');
   const stamps = Math.min(20, Math.max(3, Number(cfg.stamps_required) || 8));
   const design = sanitizeDesign({ ...(PRESETS[cfg.preset]?.design || {}), ...(cfg.design || {}) });
 
   let b = await db.one('SELECT * FROM businesses WHERE slug = $1', [cfg.slug]);
+  if (b && onlyIfMissing) return b;
   if (b) {
     b = await db.one(
       `UPDATE businesses SET name=$1, stamps_required=$2, reward_text=$3, welcome_stamps=$4, design=$5
@@ -70,6 +69,29 @@ async function main() {
 
   const base = (process.env.PUBLIC_URL || 'http://localhost:3000').replace(/\/$/, '');
   console.log(`Página de alta: ${base}/b/${b.slug}`);
+  return b;
 }
 
-main().then(() => db.pool.end()).catch((err) => { console.error(err.message); process.exit(1); });
+/** Al arrancar: crea los negocios de negocios/ que aún no existan. */
+async function provisionAll(root = path.join(__dirname, '..', 'negocios')) {
+  if (!fs.existsSync(root)) return;
+  for (const name of fs.readdirSync(root)) {
+    const dir = path.join(root, name);
+    if (!fs.existsSync(path.join(dir, 'negocio.json'))) continue;
+    try { await applyFolder(dir, { onlyIfMissing: true }); }
+    catch (err) { console.error(`[negocios] ${name}: ${err.message}`); }
+  }
+}
+
+module.exports = { applyFolder, provisionAll };
+
+async function main() {
+  const args = process.argv.slice(2);
+  const dir = args.find((a) => !a.startsWith('--'));
+  const staffIdx = args.indexOf('--personal');
+  const staffEmail = staffIdx >= 0 ? String(args[staffIdx + 1] || '').toLowerCase() : null;
+  if (!dir) throw new Error('Uso: node src/negocio.js negocios/<carpeta> [--personal email]');
+  await applyFolder(dir, { staffEmail });
+}
+
+if (require.main === module) main().then(() => db.pool.end()).catch((err) => { console.error(err.message); process.exit(1); });

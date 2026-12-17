@@ -84,11 +84,13 @@ negocios/novaimatge/
   fondo.jpg      # opcional: fotografía de fondo
 ```
 
+Al arrancar, la aplicación crea sola los negocios de `negocios/` que aún no existan (si ya existen no los toca, para no pisar los cambios hechos desde el panel). Para forzar que se apliquen los cambios de la carpeta, o crear el usuario de recepción:
+
 ```bash
 docker compose exec app node src/negocio.js negocios/novaimatge --personal email-de-recepcion@ejemplo.com
 ```
 
-Crea el negocio (o lo actualiza si ya existe, sin tocar a sus clientes) y, con `--personal`, un usuario de mostrador con contraseña aleatoria que se muestra una sola vez. Al final imprime la URL de la página de alta. Tras añadir o cambiar ficheros en `negocios/`, ejecuta `./scripts/deploy.sh` antes del comando.
+Actualiza el negocio sin tocar a sus clientes y, con `--personal`, crea un usuario de mostrador con contraseña aleatoria que se muestra una sola vez. Tras añadir o cambiar ficheros en `negocios/`, ejecuta antes `./scripts/deploy.sh`.
 
 ### Actualizar
 
