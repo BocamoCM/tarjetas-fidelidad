@@ -9,19 +9,17 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "migrate": "node src/migrate.js",
-    "seed:demo": "node src/seed.js"
+    "seed:demo": "node src/seed.js",
+    "negocio": "node src/negocio.js"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
-    "@fontsource/nunito": "^5.3.1",
-    "@fontsource/pacifico": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
-    "@fontsource/space-mono": "^5.3.1",
     "bcryptjs": "^3.0.3",
     "connect-pg-simple": "^10.0.0",
     "ejs": "^7.0.2",

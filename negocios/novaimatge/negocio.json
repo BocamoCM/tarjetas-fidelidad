@@ -1,0 +1,12 @@
+{
+  "slug": "novaimatge",
+  "name": "Novaimatge",
+  "stamps_required": 6,
+  "reward_text": "Higiene facial gratis",
+  "welcome_stamps": 0,
+  "preset": "aesthetics",
+  "design": {
+    "tagline": "Centro de estética · Alzira",
+    "header_mode": "logo_name"
+  }
+}

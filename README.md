@@ -60,34 +60,43 @@ Las tarjetas de cada negocio usan sus propios colores, con acabado opaco o crist
 
 ## Instalación en tu servidor
 
-Necesitas un servidor con Docker y un dominio o subdominio que apunte a su IP (registro DNS de tipo `A`). Los puertos 80 y 443 deben estar libres.
+Necesitas un servidor con Docker y un dominio o subdominio que apunte a su IP (registro DNS de tipo `A`). Los puertos 80 y 443 deben estar abiertos en el cortafuegos.
 
 ```bash
 git clone https://github.com/BocamoCM/tarjetas-fidelidad.git
 cd tarjetas-fidelidad
-cp .env.example .env
-nano .env            # rellena DOMAIN, ADMIN_EMAIL, ADMIN_PASSWORD y las claves
-docker compose up -d
+./scripts/init-env.sh fidelidad.tudominio.com tu-email@tudominio.com   # crea .env con claves aleatorias
+./scripts/deploy.sh                                                   # construye, arranca y comprueba
 ```
 
-Para generar las claves aleatorias:
-
-```bash
-openssl rand -hex 32   # úsalo para POSTGRES_PASSWORD y otra vez para SESSION_SECRET
-```
-
-En uno o dos minutos tendrás `https://tu-dominio` con certificado válido. Entra con `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
+`init-env.sh` muestra la contraseña del administrador una sola vez: apúntala y cámbiala en *Cuenta* tras el primer acceso. En uno o dos minutos tendrás `https://tu-dominio` con certificado válido.
 
 > Para ver datos de ejemplo, pon `SEED_DEMO=true` en `.env` antes del primer arranque. Se crean *Café Aroma* y *Barbería Navaja*. El personal entra con `cafe@demo.local` o `barberia@demo.local` y la contraseña `demo1234`.
+
+### Dar de alta un negocio
+
+Desde el panel (*Negocios → Nuevo negocio*) o desde una carpeta en `negocios/`, que deja el diseño guardado en el repositorio:
+
+```
+negocios/novaimatge/
+  negocio.json   # nombre, sellos, premio, plantilla y diseño
+  logo.png       # opcional: se aplica a la tarjeta y al icono de la app
+  fondo.jpg      # opcional: fotografía de fondo
+```
+
+```bash
+docker compose exec app node src/negocio.js negocios/novaimatge --personal email-de-recepcion@ejemplo.com
+```
+
+Crea el negocio (o lo actualiza si ya existe, sin tocar a sus clientes) y, con `--personal`, un usuario de mostrador con contraseña aleatoria que se muestra una sola vez. Al final imprime la URL de la página de alta. Tras añadir o cambiar ficheros en `negocios/`, ejecuta `./scripts/deploy.sh` antes del comando.
 
 ### Actualizar
 
 ```bash
-git pull
-docker compose up -d --build
+./scripts/deploy.sh
 ```
 
-Las migraciones de la base de datos se aplican solas al arrancar.
+Hace `git pull`, reconstruye y espera a que la aplicación responda. Las migraciones de la base de datos se aplican solas al arrancar.
 
 ### Copias de seguridad
 
@@ -132,6 +141,9 @@ src/
   routes/public.js     página de alta y tarjeta del cliente (PWA)
   lib/design.js        plantillas y opciones de diseño
   lib/loyalty.js       reglas de sellos y premios (con transacciones)
+  negocio.js           alta de un negocio desde negocios/<carpeta>
+negocios/              configuración y logos de cada negocio
+scripts/               init-env.sh, deploy.sh, backup.sh
 migrations/            esquema SQL
 views/                 plantillas HTML
 public/                CSS y JS del navegador

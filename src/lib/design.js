@@ -7,6 +7,7 @@ const FONTS = {
   inter: { label: 'Inter', family: "'Inter', -apple-system, system-ui, sans-serif", pkg: 'inter', weights: [400, 600] },
   poppins: { label: 'Poppins', family: "'Poppins', -apple-system, system-ui, sans-serif", pkg: 'poppins', weights: [400, 600] },
   playfair: { label: 'Playfair Display (serif)', family: "'Playfair Display', 'New York', Georgia, serif", pkg: 'playfair-display', weights: [400, 600] },
+  cormorant: { label: 'Cormorant (serif fina)', family: "'Cormorant Garamond', 'New York', Georgia, serif", pkg: 'cormorant-garamond', weights: [500, 600] },
 };
 
 const PATTERNS = { none: 'Ninguna', dots: 'Puntos finos', lines: 'Líneas finas', grid: 'Retícula' };
@@ -37,6 +38,7 @@ const PRESETS = {
   barber: { label: 'Barbería', design: { bg_type: 'solid', finish: 'solid', bg_color: '#161616', text_color: '#f2f2f2', accent_color: '#c9b28a', stamp_icon: 'scissors', stamp_shape: 'rounded', font: 'system', radius: 18, pattern: 'lines', page_bg: '#e8e8ea' } },
   restaurant: { label: 'Restaurante', design: { bg_type: 'solid', finish: 'solid', bg_color: '#7a1f1f', text_color: '#fbf3ee', accent_color: '#fbf3ee', stamp_icon: 'pizza', stamp_shape: 'circle', font: 'playfair', radius: 22, pattern: 'none', page_bg: '#f3ece8' } },
   beauty: { label: 'Belleza', design: { bg_type: 'solid', finish: 'solid', bg_color: '#efd9dd', text_color: '#3e1f27', accent_color: '#9c4a5f', stamp_icon: 'heart', stamp_shape: 'circle', font: 'playfair', radius: 26, pattern: 'none', page_bg: '#faf4f5' } },
+  aesthetics: { label: 'Estética', design: { bg_type: 'solid', finish: 'solid', bg_color: '#ece3da', text_color: '#2e2622', accent_color: '#5c463b', stamp_icon: 'sparkle', stamp_shape: 'circle', font: 'cormorant', radius: 24, pattern: 'none', page_bg: '#f7f3ef' } },
   pets: { label: 'Mascotas', design: { bg_type: 'solid', finish: 'solid', bg_color: '#1f4a3a', text_color: '#f3f1e7', accent_color: '#e7d9a8', stamp_icon: 'paw', stamp_shape: 'rounded', font: 'poppins', radius: 24, pattern: 'dots', page_bg: '#eef1ec' } },
   gym: { label: 'Gimnasio', design: { bg_type: 'solid', finish: 'solid', bg_color: '#111315', text_color: '#ffffff', accent_color: '#ff453a', stamp_icon: 'bolt', stamp_shape: 'square', font: 'inter', radius: 16, pattern: 'grid', page_bg: '#e9eaec' } },
   natural: { label: 'Natural', design: { bg_type: 'solid', finish: 'solid', bg_color: '#e4ebe1', text_color: '#203a28', accent_color: '#3f6b4a', stamp_icon: 'leaf', stamp_shape: 'circle', font: 'system', radius: 22, pattern: 'none', page_bg: '#f6f8f4' } },

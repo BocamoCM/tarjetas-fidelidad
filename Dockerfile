@@ -12,6 +12,7 @@ COPY src ./src
 COPY migrations ./migrations
 COPY views ./views
 COPY public ./public
+COPY negocios ./negocios
 
 RUN mkdir -p /data/uploads && chown -R node:node /data
 USER node
