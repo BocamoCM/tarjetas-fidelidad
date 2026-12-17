@@ -1,4 +1,4 @@
-<%- include('../partials/head', { fonts: b.fonts, bodyStyle: 'background:' + b.design.page_bg, bodyClass: 'public', extraHead: '<meta name="theme-color" content="' + b.design.bg_color + '">' }) %>
+<%- include('../partials/head', { fonts: b.fonts, htmlClass: 'light', bodyStyle: 'background:' + b.design.page_bg, bodyClass: 'public', extraHead: '<meta name="theme-color" content="' + b.design.bg_color + '">' }) %>
 <main class="public-wrap" style="<%= b.style %>">
   <%- include('../partials/card', { b: b, state: sample }) %>
   <div id="have-card" class="flash flash-info" hidden>Ya tienes una tarjeta de <%= b.name %> en este móvil. <a href="#" id="have-card-link">Abrir mi tarjeta →</a></div>

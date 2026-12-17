@@ -1,14 +1,20 @@
 <%- include('../partials/head') %>
 <%- include('../partials/nav') %>
-<main class="wrap">
-  <%- include('../partials/flash') %>
-  <% if (user.role === 'admin') { %><div class="flash flash-info">Estás viendo el panel de <strong><%= b.name %></strong> como administrador. <a href="/admin/businesses/<%= b.id %>">Volver a la ficha</a></div><% } %>
-  <div class="big-actions">
+<section class="chapter">
+  <div class="chapter-in">
+  <p class="eyebrow">Programa de fidelidad</p>
+  <h1><%= b.name %></h1>
+  <div class="big-actions" style="margin-top:var(--space-8)">
     <a class="big-action primary" href="/panel/scan"><%- ui('scan') %>Escanear tarjeta</a>
     <a class="big-action" href="/panel/customers"><%- ui('search') %>Buscar cliente</a>
     <a class="big-action" href="/panel/customers/new"><%- ui('person_add') %>Nuevo cliente</a>
     <a class="big-action" href="/panel/poster"><%- ui('print') %>Cartel con QR</a>
   </div>
+  </div>
+</section>
+<main class="wrap">
+  <%- include('../partials/flash') %>
+  <% if (user.role === 'admin') { %><div class="flash flash-info">Estás viendo el panel de <strong><%= b.name %></strong> como administrador. <a href="/admin/businesses/<%= b.id %>">Volver a la ficha</a></div><% } %>
   <div class="stats">
     <div class="stat"><b><%= stats.visits_today %></b><span>sellos hoy</span></div>
     <div class="stat"><b><%= stats.customers %></b><span>clientes</span></div>

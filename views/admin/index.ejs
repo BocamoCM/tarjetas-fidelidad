@@ -1,8 +1,9 @@
 <%- include('../partials/head') %>
 <%- include('../partials/nav') %>
-<main class="wrap">
-  <%- include('../partials/flash') %>
-  <div class="row between">
+<section class="chapter">
+  <div class="chapter-in">
+  <p class="eyebrow">Administración</p>
+  <div class="row between wrap-row" style="margin-top:0">
     <h1>Negocios</h1>
     <a class="btn primary" href="/admin/businesses/new"><%- ui('plus') %>Nuevo negocio</a>
   </div>
@@ -12,6 +13,10 @@
     <div class="stat"><b><%= totals.visits %></b><span>visitas (30 días)</span></div>
     <div class="stat"><b><%= totals.redeems %></b><span>premios (30 días)</span></div>
   </div>
+  </div>
+</section>
+<main class="wrap">
+  <%- include('../partials/flash') %>
   <% if (!businesses.length) { %>
     <div class="empty card-box">
       <h2>Aún no hay negocios</h2>

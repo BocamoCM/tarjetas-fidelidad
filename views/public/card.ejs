@@ -9,7 +9,7 @@
     + '<link rel="apple-touch-icon" href="' + base + '/icon-180.png">'
     + '<meta name="robots" content="noindex">';
 %>
-<%- include('../partials/head', { fonts: b.fonts, bodyStyle: 'background:' + b.design.page_bg, bodyClass: 'public card-page', extraHead: head }) %>
+<%- include('../partials/head', { fonts: b.fonts, htmlClass: 'light', bodyStyle: 'background:' + b.design.page_bg, bodyClass: 'public card-page', extraHead: head }) %>
 <main class="public-wrap" style="<%= b.style %>" data-token="<%= c.token %>" data-business="<%= b.id %>" data-required="<%= state.required %>">
   <% if (isNew) { %><div class="flash flash-ok">Hola, <%= c.name.split(' ')[0] %>. Esta es tu tarjeta: guárdala en tu pantalla de inicio para tenerla siempre a mano.</div><% } %>
 

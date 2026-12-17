@@ -46,6 +46,18 @@ Otras funciones:
 
 Tipografías autoalojadas: no se hacen llamadas a Google Fonts.
 
+### Diseño
+
+La interfaz sigue el sistema de diseño **Apple** de [open-design](https://github.com/nexu-io/open-design) (`design-systems/apple`). Sus tokens están en el `:root` de `public/css/app.css`. Las claves:
+
+- **Superficies:** neutros blanco, `#f5f5f7` y negro, con cabeceras negras («capítulos») que alternan con zonas claras.
+- **Acento:** un solo azul de acción, `#0071e3`.
+- **Tipografía:** SF Pro Display y SF Pro Text (Inter como sustituta).
+- **Formas y profundidad:** bordes finos en lugar de sombras, radios por niveles (8, 12, 18 y 28 px, y cápsula de 980 px).
+- **Navegación y movimiento:** barra oscura translúcida y animaciones con desaceleración suave, sin rebotes.
+
+Las tarjetas de cada negocio usan sus propios colores, con acabado opaco o cristal (*liquid glass*).
+
 ## Instalación en tu servidor
 
 Necesitas un servidor con Docker y un dominio o subdominio que apunte a su IP (registro DNS de tipo `A`). Los puertos 80 y 443 deben estar libres.

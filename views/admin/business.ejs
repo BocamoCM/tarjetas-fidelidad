@@ -1,10 +1,10 @@
 <%- include('../partials/head') %>
 <%- include('../partials/nav', { isAdminPage: true }) %>
 <% var d = b.design; %>
-<main class="wrap">
-  <%- include('../partials/flash') %>
+<section class="chapter">
+  <div class="chapter-in">
   <p><a class="back" href="/admin"><%- ui('chevron') %>Negocios</a></p>
-  <div class="row between wrap-row">
+  <div class="row between wrap-row" style="margin-top:var(--space-4)">
     <h1><%= b.name %> <% if (!b.active) { %><span class="tag">desactivado</span><% } %></h1>
     <div class="row">
       <a class="btn" href="/b/<%= b.slug %>" target="_blank" rel="noopener">Página de alta <%- ui('external') %></a>
@@ -17,6 +17,10 @@
     <div class="stat"><b><%= stats.stamps_30d %></b><span>sellos 30 d</span></div>
     <div class="stat"><b><%= stats.redeems_30d %></b><span>premios 30 d</span></div>
   </div>
+  </div>
+</section>
+<main class="wrap">
+  <%- include('../partials/flash') %>
 
   <nav class="tabs">
     <a href="?tab=design" class="<%= tab === 'design' ? 'on' : '' %>"><%- ui('palette') %>Diseño</a>
