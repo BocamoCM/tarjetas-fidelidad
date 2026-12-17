@@ -1,0 +1,70 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="wrap narrow">
+  <%- include('../partials/flash') %>
+  <p class="row"><a class="back" href="/panel/customers"><%- ui('chevron') %>Clientes</a><a class="btn small push" href="/panel/scan"><%- ui('scan') %>Escanear otra</a></p>
+  <%- include('../partials/card', { b: b, state: state, holder: c.name, id: 'card' }) %>
+
+  <% if (!flash && minutesSinceVisit !== null && minutesSinceVisit < 10) { %>
+    <div class="flash flash-warn">Este cliente recibió un sello hace <%= minutesSinceVisit < 1 ? 'menos de un minuto' : minutesSinceVisit + ' min' %>. Comprueba que no sea un duplicado.</div>
+  <% } %>
+
+  <div class="actions-panel">
+    <% if (state.rewards > 0) { %>
+      <form method="post" action="/panel/customers/<%= c.id %>/redeem">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn gold huge"><%- ui('gift') %>Canjear premio: <%= b.reward_text %><% if (state.rewards > 1) { %> (tiene <%= state.rewards %>)<% } %></button>
+      </form>
+    <% } %>
+    <form method="post" action="/panel/customers/<%= c.id %>/stamp" class="stamp-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn primary huge" name="amount" value="1">+1 sello</button>
+      <div class="row">
+        <button class="btn" name="amount" value="2">+2</button>
+        <button class="btn" name="amount" value="3">+3</button>
+        <button class="btn" name="amount" value="5">+5</button>
+      </div>
+    </form>
+  </div>
+
+  <section class="card-box">
+    <div class="kv">
+      <div><span>Código</span><b><code><%= c.code %></code></b></div>
+      <div><span>Teléfono</span><b><%= c.phone || '—' %></b></div>
+      <div><span>Sellos totales</span><b><%= c.total_stamps %></b></div>
+      <div><span>Premios canjeados</span><b><%= c.rewards_redeemed %></b></div>
+      <div><span>Cliente desde</span><b><%= new Date(c.created_at).toLocaleDateString('es-ES') %></b></div>
+    </div>
+  </section>
+
+  <details class="card-box">
+    <summary><strong>Recuperar la tarjeta en otro móvil</strong></summary>
+    <p class="muted">Si el cliente ha cambiado de móvil o borró la tarjeta, que escanee este código con la cámara.</p>
+    <div class="qr-box small"><%- cardQr %></div>
+  </details>
+
+  <section class="card-box">
+    <h2>Historial</h2>
+    <ul class="feed">
+      <% history.forEach(function (e) { %>
+        <li>
+          <span class="ev ev-<%= e.type %>"><%= { join: 'Alta', stamp: '+' + e.amount, redeem: 'Premio', undo: '−' + e.amount }[e.type] %></span>
+          <span class="muted"><%= new Date(e.created_at).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Madrid' }) %><%= e.user_name ? ' · ' + e.user_name : '' %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <details class="card-box">
+    <summary>Corregir o borrar</summary>
+    <form method="post" action="/panel/customers/<%= c.id %>/undo" class="row">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn" name="amount" value="1">Quitar 1 sello (error)</button>
+    </form>
+    <form method="post" action="/panel/customers/<%= c.id %>/delete" onsubmit="return confirm('¿Borrar este cliente y su tarjeta? No se puede deshacer.')">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn danger">Borrar cliente</button>
+    </form>
+  </details>
+</main>
+<%- include('../partials/foot') %>

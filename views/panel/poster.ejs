@@ -1,0 +1,30 @@
+<%- include('../partials/head', { bodyClass: 'poster-page' }) %>
+<div class="noprint toolbar">
+  <a class="back" href="/panel"><%- ui('chevron') %>Panel</a>
+  <div class="seg">
+    <label><input type="radio" name="size" value="a4" checked><span>A4</span></label>
+    <label><input type="radio" name="size" value="a5"><span>A5</span></label>
+    <label><input type="radio" name="size" value="sticker"><span>Pegatina 10 cm</span></label>
+  </div>
+  <button class="btn primary" onclick="window.print()"><%- ui('print') %>Imprimir o guardar PDF</button>
+</div>
+<div class="poster size-a4" id="poster" style="<%= b.style %>">
+  <div class="poster-inner">
+    <% if (b.logo_path) { %><img class="poster-logo" src="<%= b.logo_path %>" alt=""><% } %>
+    <h1 class="poster-title"><%= b.name %></h1>
+    <p class="poster-sub">Consigue <strong><%= b.reward_text.toLowerCase() %></strong><br>con tu tarjeta de fidelidad</p>
+    <div class="poster-qr"><%- qr %></div>
+    <p class="poster-steps">
+      <span>1 · Escanea con la cámara</span>
+      <span>2 · Guarda la tarjeta en tu móvil</span>
+      <span>3 · Acumula <%= b.stamps_required %> sellos</span>
+    </p>
+    <p class="poster-foot">Sin descargar apps · iPhone y Android</p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('input[name=size]').forEach(function (r) {
+    r.addEventListener('change', function () { document.getElementById('poster').className = 'poster size-' + r.value; });
+  });
+</script>
+<%- include('../partials/foot') %>

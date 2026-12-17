@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="wrap narrow">
+  <p><a class="back" href="/panel/customers"><%- ui('chevron') %>Clientes</a></p>
+  <h1>Nuevo cliente</h1>
+  <p class="muted">Para dar de alta a alguien en el mostrador. Después le enseñas el QR de su tarjeta para que la guarde en su móvil.</p>
+  <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+  <form method="post" action="/panel/customers" class="stack card-box">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Nombre <input name="name" value="<%= values.name || '' %>" required maxlength="80" autofocus></label>
+    <label>Teléfono <input type="tel" name="phone" value="<%= values.phone || '' %>" inputmode="tel"></label>
+    <label><span>Email <span class="muted">(opcional)</span></span> <input type="email" name="email" value="<%= values.email || '' %>"></label>
+    <button class="btn primary big">Crear tarjeta</button>
+  </form>
+</main>
+<%- include('../partials/foot') %>

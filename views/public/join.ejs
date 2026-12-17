@@ -1,0 +1,29 @@
+<%- include('../partials/head', { fonts: b.fonts, bodyStyle: 'background:' + b.design.page_bg, bodyClass: 'public', extraHead: '<meta name="theme-color" content="' + b.design.bg_color + '">' }) %>
+<main class="public-wrap" style="<%= b.style %>">
+  <%- include('../partials/card', { b: b, state: sample }) %>
+  <div id="have-card" class="flash flash-info" hidden>Ya tienes una tarjeta de <%= b.name %> en este móvil. <a href="#" id="have-card-link">Abrir mi tarjeta →</a></div>
+  <section class="public-box">
+    <h1>Únete y consigue <%= b.reward_text.toLowerCase() %></h1>
+    <p class="muted">Acumula <%= b.stamps_required %> sellos y llévatelo.<% if (b.welcome_stamps) { %> ¡Y empiezas con <%= b.welcome_stamps %> de regalo!<% } %> Sin descargar ninguna app.</p>
+    <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+    <form method="post" action="/b/<%= b.slug %>/join" class="stack">
+      <label>Tu nombre <input name="name" value="<%= values.name || '' %>" required maxlength="80" autocomplete="name"></label>
+      <label>Teléfono <input type="tel" name="phone" value="<%= values.phone || '' %>" required inputmode="tel" autocomplete="tel"></label>
+      <label><span>Email <span class="muted">(opcional)</span></span> <input type="email" name="email" value="<%= values.email || '' %>" autocomplete="email"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="consent" value="1" required <%= values.consent ? 'checked' : '' %>>
+        <span>Acepto que <%= b.name %> guarde mis datos solo para gestionar mi tarjeta de fidelidad. Puedo borrarla cuando quiera desde la propia tarjeta.</span></label>
+      <button class="btn brand big">Conseguir mi tarjeta</button>
+    </form>
+  </section>
+</main>
+<script>
+  try {
+    var t = localStorage.getItem('fz-card-<%= b.id %>');
+    if (t) {
+      document.getElementById('have-card').hidden = false;
+      document.getElementById('have-card-link').href = '/c/' + encodeURIComponent(t);
+    }
+  } catch (e) {}
+</script>
+<%- include('../partials/foot') %>

@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="wrap">
+  <%- include('../partials/flash') %>
+  <div class="row between wrap-row">
+    <h1>Clientes</h1>
+    <div class="row">
+      <a class="btn" href="/panel/customers.csv"><%- ui('download') %>Exportar CSV</a>
+      <a class="btn primary" href="/panel/customers/new"><%- ui('plus') %>Nuevo cliente</a>
+    </div>
+  </div>
+  <form class="search" method="get">
+    <input type="search" name="q" value="<%= q %>" placeholder="Nombre, teléfono, email o código" autofocus>
+    <button class="btn">Buscar</button>
+  </form>
+  <% if (!customers.length) { %><p class="muted"><%= q ? 'Sin resultados.' : 'Todavía no hay clientes.' %></p><% } %>
+  <div class="list">
+    <% customers.forEach(function (c) { var full = c.stamps >= b.stamps_required; %>
+      <a class="list-row" href="/panel/customers/<%= c.id %>">
+        <div><strong><%= c.name %></strong><br><span class="muted"><%= c.phone || c.email || 'sin contacto' %> · <code><%= c.code %></code></span></div>
+        <div class="right">
+          <span class="pill<%= full ? ' gold' : '' %>"><%= full ? 'Premio' : (c.stamps % b.stamps_required) + '/' + b.stamps_required %></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</main>
+<%- include('../partials/foot') %>

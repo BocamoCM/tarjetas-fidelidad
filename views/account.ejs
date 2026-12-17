@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+<main class="wrap narrow">
+  <%- include('partials/flash') %>
+  <h1>Mi cuenta</h1>
+  <p class="muted"><%= user.name %> · <%= user.email %></p>
+  <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+  <form method="post" class="stack card-box">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h2>Cambiar contraseña</h2>
+    <label>Contraseña actual <input type="password" name="current" required autocomplete="current-password"></label>
+    <label>Nueva contraseña <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    <label>Repite la nueva <input type="password" name="password2" minlength="8" required autocomplete="new-password"></label>
+    <button class="btn primary">Guardar</button>
+  </form>
+</main>
+<%- include('partials/foot') %>

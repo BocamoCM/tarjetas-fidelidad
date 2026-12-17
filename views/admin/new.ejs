@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="wrap narrow">
+  <p><a class="back" href="/admin"><%- ui('chevron') %>Negocios</a></p>
+  <h1>Nuevo negocio</h1>
+  <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+  <form method="post" action="/admin/businesses" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <section class="card-box stack">
+      <h2>1 · Plantilla de diseño</h2>
+      <p class="muted">Es el punto de partida: después puedes cambiar colores, logo, icono y tipografía.</p>
+      <div class="preset-grid">
+        <% Object.keys(presets).forEach(function (k) { var p = presets[k].design; %>
+          <label class="preset">
+            <input type="radio" name="preset" value="<%= k %>" <%= (values.preset || 'cafe') === k ? 'checked' : '' %>>
+            <span class="preset-swatch<%= p.finish === 'glass' ? ' glass' : '' %>" style="--sw:<%= p.bg_color %>;--sw-page:<%= p.page_bg %>;color:<%= p.text_color %>">
+              <span style="color:<%= p.accent_color %>"><%- iconSvg(p.stamp_icon) %></span>
+            </span>
+            <span><%= presets[k].label %></span>
+          </label>
+        <% }) %>
+      </div>
+    </section>
+    <section class="card-box stack">
+      <h2>2 · Datos</h2>
+      <label>Nombre del negocio <input name="name" value="<%= values.name || '' %>" required maxlength="60" placeholder="Café Aroma" data-slug-source></label>
+      <label>Dirección web <span class="muted">(los clientes se apuntan en <code>/b/<span data-slug-preview>…</span></code>)</span>
+        <input name="slug" value="<%= values.slug || '' %>" pattern="[a-z0-9\-]+" maxlength="40" placeholder="se genera sola" data-slug-target></label>
+      <div class="grid2">
+        <label>Sellos para el premio <input type="number" name="stamps_required" min="3" max="20" value="<%= values.stamps_required || 10 %>"></label>
+        <label>Sellos de bienvenida <input type="number" name="welcome_stamps" min="0" max="5" value="<%= values.welcome_stamps || 0 %>"></label>
+      </div>
+      <label>Premio <input name="reward_text" value="<%= values.reward_text || '' %>" maxlength="60" placeholder="Café gratis"></label>
+    </section>
+    <section class="card-box stack">
+      <h2>3 · Acceso del negocio <span class="muted">(opcional)</span></h2>
+      <p class="muted">El usuario con el que el personal entrará a sellar tarjetas desde su móvil. Puedes añadir más después.</p>
+      <label>Nombre <input name="staff_name" value="<%= values.staff_name || '' %>" placeholder="Equipo Café Aroma"></label>
+      <div class="grid2">
+        <label>Email <input type="email" name="staff_email" value="<%= values.staff_email || '' %>" autocomplete="off"></label>
+        <label>Contraseña <input type="text" name="staff_password" minlength="8" autocomplete="new-password" data-genpass></label>
+      </div>
+    </section>
+    <button class="btn primary big">Crear negocio y diseñar tarjeta →</button>
+  </form>
+</main>
+<script src="/static/js/admin.js"></script>
+<%- include('../partials/foot') %>

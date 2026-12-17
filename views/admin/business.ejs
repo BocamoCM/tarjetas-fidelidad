@@ -1,0 +1,208 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav', { isAdminPage: true }) %>
+<% var d = b.design; %>
+<main class="wrap">
+  <%- include('../partials/flash') %>
+  <p><a class="back" href="/admin"><%- ui('chevron') %>Negocios</a></p>
+  <div class="row between wrap-row">
+    <h1><%= b.name %> <% if (!b.active) { %><span class="tag">desactivado</span><% } %></h1>
+    <div class="row">
+      <a class="btn" href="/b/<%= b.slug %>" target="_blank" rel="noopener">Página de alta <%- ui('external') %></a>
+      <a class="btn primary" href="/admin/businesses/<%= b.id %>/panel">Abrir panel del negocio</a>
+    </div>
+  </div>
+  <div class="stats small">
+    <div class="stat"><b><%= stats.customers %></b><span>clientes</span></div>
+    <div class="stat"><b><%= stats.active_30d %></b><span>activos 30 d</span></div>
+    <div class="stat"><b><%= stats.stamps_30d %></b><span>sellos 30 d</span></div>
+    <div class="stat"><b><%= stats.redeems_30d %></b><span>premios 30 d</span></div>
+  </div>
+
+  <nav class="tabs">
+    <a href="?tab=design" class="<%= tab === 'design' ? 'on' : '' %>"><%- ui('palette') %>Diseño</a>
+    <a href="?tab=info" class="<%= tab === 'info' ? 'on' : '' %>"><%- ui('gear') %>Datos</a>
+    <a href="?tab=staff" class="<%= tab === 'staff' ? 'on' : '' %>"><%- ui('people') %>Personal</a>
+    <a href="?tab=share" class="<%= tab === 'share' ? 'on' : '' %>"><%- ui('share') %>Compartir</a>
+  </nav>
+
+  <% if (tab === 'design') { %>
+  <div class="editor">
+    <form class="editor-form stack" method="post" action="/admin/businesses/<%= b.id %>/design?_csrf=<%= encodeURIComponent(csrf) %>" enctype="multipart/form-data" id="design-form">
+      <section class="card-box stack">
+        <h2>Plantillas rápidas</h2>
+        <div class="chips">
+          <% Object.keys(opts.PRESETS).forEach(function (k) { %>
+            <button type="button" class="chip" data-preset="<%= k %>"><%= opts.PRESETS[k].label %></button>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="card-box stack">
+        <h2>Logo y cabecera</h2>
+        <div class="row">
+          <% if (b.logo_path) { %><img src="<%= b.logo_path %>" class="thumb" alt="Logo actual"><% } %>
+          <label class="grow">Logo (PNG con fondo transparente, ideal) <input type="file" name="logo" accept="image/*" data-preview-logo></label>
+        </div>
+        <% if (b.logo_path) { %><label class="check"><input type="checkbox" name="remove_logo" value="1"> Quitar logo</label><% } %>
+        <label>Mostrar en la cabecera
+          <select name="header_mode"><% Object.keys(opts.HEADER_MODES).forEach(function (k) { %><option value="<%= k %>" <%= d.header_mode === k ? 'selected' : '' %>><%= opts.HEADER_MODES[k] %></option><% }) %></select>
+        </label>
+        <label>Eslogan (opcional) <input name="tagline" value="<%= d.tagline %>" maxlength="60" placeholder="Tostado en el barrio"></label>
+        <label>Tipografía
+          <select name="font"><% Object.keys(opts.FONTS).forEach(function (k) { %><option value="<%= k %>" <%= d.font === k ? 'selected' : '' %> style="font-family:<%= opts.FONTS[k].family %>"><%= opts.FONTS[k].label %></option><% }) %></select>
+        </label>
+      </section>
+
+      <section class="card-box stack">
+        <h2>Fondo</h2>
+        <div class="seg">
+          <% Object.keys(opts.BG_TYPES).forEach(function (k) { %>
+            <label><input type="radio" name="bg_type" value="<%= k %>" <%= d.bg_type === k ? 'checked' : '' %>><span><%= opts.BG_TYPES[k] %></span></label>
+          <% }) %>
+        </div>
+        <label>Color de la tarjeta <input type="color" name="bg_color" value="<%= d.bg_color %>"></label>
+        <div class="label">Acabado</div>
+        <div class="seg">
+          <% Object.keys(opts.FINISHES).forEach(function (k) { %>
+            <label><input type="radio" name="finish" value="<%= k %>" <%= d.finish === k ? 'checked' : '' %>><span><%= opts.FINISHES[k] %></span></label>
+          <% }) %>
+        </div>
+        <p class="muted small" data-show-finish="glass">Cristal: la tarjeta se vuelve translúcida y deja ver el fondo de la página. Queda mejor con una fotografía de fondo.</p>
+        <div data-show="image" class="stack">
+          <div class="row">
+            <% if (b.bg_image_path) { %><img src="<%= b.bg_image_path %>" class="thumb wide" alt="Fondo actual"><% } %>
+            <label class="grow">Fotografía <input type="file" name="bg_image" accept="image/*" data-preview-bg></label>
+          </div>
+          <% if (b.bg_image_path) { %><label class="check"><input type="checkbox" name="remove_bg" value="1"> Quitar imagen</label><% } %>
+          <label data-show-finish="solid">Oscurecer imagen (para que se lea el texto) <input type="range" name="image_overlay" min="0" max="90" value="<%= d.image_overlay %>"></label>
+        </div>
+        <label>Textura
+          <select name="pattern"><% Object.keys(opts.PATTERNS).forEach(function (k) { %><option value="<%= k %>" <%= d.pattern === k ? 'selected' : '' %>><%= opts.PATTERNS[k] %></option><% }) %></select>
+        </label>
+        <label>Esquinas redondeadas <input type="range" name="radius" min="0" max="36" value="<%= d.radius %>"></label>
+      </section>
+
+      <section class="card-box stack">
+        <h2>Textos y sellos</h2>
+        <div class="grid2">
+          <label>Color del texto <input type="color" name="text_color" value="<%= d.text_color %>"></label>
+          <label>Color del sello <input type="color" name="accent_color" value="<%= d.accent_color %>"></label>
+        </div>
+        <p class="contrast-warn" hidden>Poco contraste entre el texto y el fondo: puede leerse mal.</p>
+        <div class="label">Icono del sello</div>
+        <div class="icon-grid">
+          <% Object.keys(icons).forEach(function (k) { %>
+            <label title="<%= icons[k].label %>"><input type="radio" name="stamp_icon" value="<%= k %>" <%= d.stamp_icon === k ? 'checked' : '' %>><span><%- iconSvg(k) %></span></label>
+          <% }) %>
+          <label title="Usar el logo" <% if (!b.logo_path) { %>class="disabled"<% } %>><input type="radio" name="stamp_icon" value="logo" <%= d.stamp_icon === 'logo' ? 'checked' : '' %> <%= b.logo_path ? '' : 'disabled' %>><span class="txt">Logo</span></label>
+        </div>
+        <div class="seg">
+          <% Object.keys(opts.STAMP_SHAPES).forEach(function (k) { %>
+            <label><input type="radio" name="stamp_shape" value="<%= k %>" <%= d.stamp_shape === k ? 'checked' : '' %>><span><%= opts.STAMP_SHAPES[k] %></span></label>
+          <% }) %>
+        </div>
+        <label>Color de fondo de la página del cliente <input type="color" name="page_bg" value="<%= d.page_bg %>"></label>
+      </section>
+      <div class="savebar"><button class="btn primary big">Guardar diseño</button></div>
+    </form>
+
+    <aside class="editor-preview">
+      <div class="phone" id="phone" style="<%= b.style %>">
+        <div class="phone-label">Vista previa</div>
+        <div class="phone-stage">
+        <%- include('../partials/card', { b: b, state: sample, holder: 'Lucía M.', id: 'preview' }) %>
+        </div>
+        <div class="preview-steps">
+          <button type="button" class="btn small round" data-sim="-1" aria-label="Quitar sello">−</button>
+          <span>Simular sellos</span>
+          <button type="button" class="btn small round" data-sim="1" aria-label="Añadir sello">+</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script id="editor-data" type="application/json"><%- JSON.stringify({ presets: opts.PRESETS, fonts: opts.FONTS, icons: icons, logo: b.logo_path, bgImage: b.bg_image_path }).replace(/</g, '\\u003c') %></script>
+  <script src="/static/js/editor.js"></script>
+  <% } %>
+
+  <% if (tab === 'info') { %>
+  <form method="post" action="/admin/businesses/<%= b.id %>/info" class="stack card-box narrow-box">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Nombre <input name="name" value="<%= b.name %>" required maxlength="60"></label>
+    <label>Dirección web <span class="muted">/b/…</span> <input name="slug" value="<%= b.slug %>" pattern="[a-z0-9\-]+" required></label>
+    <p class="muted small">Si cambias la dirección, los carteles QR impresos dejarán de funcionar. Las tarjetas de los clientes siguen funcionando.</p>
+    <div class="grid2">
+      <label>Sellos para el premio <input type="number" name="stamps_required" min="3" max="20" value="<%= b.stamps_required %>"></label>
+      <label>Sellos de bienvenida <input type="number" name="welcome_stamps" min="0" max="5" value="<%= b.welcome_stamps %>"></label>
+    </div>
+    <label>Premio <input name="reward_text" value="<%= b.reward_text %>" maxlength="60"></label>
+    <button class="btn primary">Guardar datos</button>
+  </form>
+  <div class="card-box narrow-box stack danger-zone">
+    <h2>Zona peligrosa</h2>
+    <form method="post" action="/admin/businesses/<%= b.id %>/toggle">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn"><%= b.active ? 'Desactivar negocio (p. ej. impago)' : 'Activar negocio' %></button>
+    </form>
+    <form method="post" action="/admin/businesses/<%= b.id %>/delete" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Para borrarlo con todos sus clientes, escribe <code><%= b.slug %></code> <input name="confirm" autocomplete="off"></label>
+      <button class="btn danger">Borrar negocio</button>
+    </form>
+  </div>
+  <% } %>
+
+  <% if (tab === 'staff') { %>
+  <div class="card-box narrow-box stack">
+    <h2>Accesos del personal</h2>
+    <p class="muted">Cada persona entra en <code><%= baseUrl %>/login</code> desde su móvil y solo ve este negocio.</p>
+    <% if (!staff.length) { %><p>Aún no hay accesos.</p><% } %>
+    <% staff.forEach(function (u) { %>
+      <div class="staff-row<%= u.active ? '' : ' off' %>">
+        <div><strong><%= u.name %></strong><br><span class="muted"><%= u.email %></span><% if (!u.active) { %> <span class="tag">bloqueado</span><% } %></div>
+        <details>
+          <summary class="btn small">Gestionar</summary>
+          <form method="post" action="/admin/businesses/<%= b.id %>/staff/<%= u.id %>/password" class="row">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input name="password" minlength="8" placeholder="Nueva contraseña" required data-genpass>
+            <button class="btn small">Cambiar</button>
+          </form>
+          <form method="post" action="/admin/businesses/<%= b.id %>/staff/<%= u.id %>/toggle">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <button class="btn small"><%= u.active ? 'Bloquear acceso' : 'Desbloquear' %></button>
+          </form>
+        </details>
+      </div>
+    <% }) %>
+  </div>
+  <form method="post" action="/admin/businesses/<%= b.id %>/staff" class="card-box narrow-box stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h2>Añadir acceso</h2>
+    <label>Nombre <input name="name" placeholder="María (encargada)"></label>
+    <div class="grid2">
+      <label>Email <input type="email" name="email" required autocomplete="off"></label>
+      <label>Contraseña <input name="password" minlength="8" required autocomplete="new-password" data-genpass></label>
+    </div>
+    <button class="btn primary">Crear acceso</button>
+  </form>
+  <script src="/static/js/admin.js"></script>
+  <% } %>
+
+  <% if (tab === 'share') { %>
+  <div class="grid2 share">
+    <div class="card-box stack">
+      <h2>Enlace de alta para clientes</h2>
+      <p class="muted">Los clientes escanean este QR (o abren el enlace) y obtienen su tarjeta al momento, sin descargar ninguna app.</p>
+      <div class="qr-box"><%- joinQr %></div>
+      <div class="copy"><input readonly value="<%= joinUrl %>" id="join-url"><button class="btn" type="button" data-copy="#join-url">Copiar</button></div>
+    </div>
+    <div class="card-box stack">
+      <h2>Material para el local</h2>
+      <p>El negocio puede imprimir un cartel con su diseño y el QR desde su panel:</p>
+      <a class="btn primary" href="/admin/businesses/<%= b.id %>/panel?to=poster" target="_blank">Abrir cartel imprimible</a>
+      <p class="muted small">Ideas: pegatina en el mostrador, en la puerta, en los tickets o en la bio de Instagram.</p>
+    </div>
+  </div>
+  <script src="/static/js/admin.js"></script>
+  <% } %>
+</main>
+<%- include('../partials/foot') %>

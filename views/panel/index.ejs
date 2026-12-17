@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="wrap">
+  <%- include('../partials/flash') %>
+  <% if (user.role === 'admin') { %><div class="flash flash-info">Estás viendo el panel de <strong><%= b.name %></strong> como administrador. <a href="/admin/businesses/<%= b.id %>">Volver a la ficha</a></div><% } %>
+  <div class="big-actions">
+    <a class="big-action primary" href="/panel/scan"><%- ui('scan') %>Escanear tarjeta</a>
+    <a class="big-action" href="/panel/customers"><%- ui('search') %>Buscar cliente</a>
+    <a class="big-action" href="/panel/customers/new"><%- ui('person_add') %>Nuevo cliente</a>
+    <a class="big-action" href="/panel/poster"><%- ui('print') %>Cartel con QR</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b><%= stats.visits_today %></b><span>sellos hoy</span></div>
+    <div class="stat"><b><%= stats.customers %></b><span>clientes</span></div>
+    <div class="stat"><b><%= stats.new_customers_30d %></b><span>nuevos (30 d)</span></div>
+    <div class="stat"><b><%= stats.redeems_30d %></b><span>premios (30 d)</span></div>
+  </div>
+  <section class="card-box">
+    <h2>Actividad reciente</h2>
+    <% if (!recent.length) { %><p class="muted">Todavía no hay actividad. Imprime el cartel con el QR y colócalo en el mostrador.</p><% } %>
+    <ul class="feed">
+      <% recent.forEach(function (e) { %>
+        <li>
+          <span class="ev ev-<%= e.type %>"><%= { join: 'Alta', stamp: '+' + e.amount + ' sello' + (e.amount > 1 ? 's' : ''), redeem: 'Premio', undo: '−' + e.amount + ' sello' + (e.amount > 1 ? 's' : '') }[e.type] %></span>
+          <% if (e.customer_id) { %><a href="/panel/customers/<%= e.customer_id %>"><%= e.customer_name %></a><% } else { %><span class="muted">cliente borrado</span><% } %>
+          <span class="muted"><%= new Date(e.created_at).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Madrid' }) %><%= e.user_name ? ' · ' + e.user_name : '' %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+</main>
+<%- include('../partials/foot') %>

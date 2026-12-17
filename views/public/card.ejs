@@ -1,0 +1,60 @@
+<%
+  var base = '/c/' + c.token;
+  var head = '<link rel="manifest" href="' + base + '/manifest.webmanifest">'
+    + '<meta name="theme-color" content="' + b.design.bg_color + '">'
+    + '<meta name="apple-mobile-web-app-capable" content="yes">'
+    + '<meta name="mobile-web-app-capable" content="yes">'
+    + '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+    + '<meta name="apple-mobile-web-app-title" content="' + b.name.slice(0, 14).replace(/"/g, '') + '">'
+    + '<link rel="apple-touch-icon" href="' + base + '/icon-180.png">'
+    + '<meta name="robots" content="noindex">';
+%>
+<%- include('../partials/head', { fonts: b.fonts, bodyStyle: 'background:' + b.design.page_bg, bodyClass: 'public card-page', extraHead: head }) %>
+<main class="public-wrap" style="<%= b.style %>" data-token="<%= c.token %>" data-business="<%= b.id %>" data-required="<%= state.required %>">
+  <% if (isNew) { %><div class="flash flash-ok">Hola, <%= c.name.split(' ')[0] %>. Esta es tu tarjeta: guárdala en tu pantalla de inicio para tenerla siempre a mano.</div><% } %>
+
+  <%- include('../partials/card', { b: b, state: state, holder: c.name, id: 'card' }) %>
+
+  <div class="reward-banner" id="reward-banner" <% if (!state.rewards) { %>hidden<% } %>>
+    <%- ui('gift') %><span>Tienes un premio. Enseña este código en caja para conseguir <strong><%= b.reward_text.toLowerCase() %></strong>.</span>
+  </div>
+  <p class="remaining" id="remaining" <% if (state.rewards) { %>hidden<% } %>>Te <%= state.remaining === 1 ? 'falta' : 'faltan' %> <strong data-remaining><%= state.remaining %></strong> <%= state.remaining === 1 ? 'sello' : 'sellos' %> para tu premio</p>
+
+  <section class="public-box qr-panel">
+    <div class="qr-box"><%- qr %></div>
+    <div class="code-label">Código</div>
+    <div class="code-big"><%= c.code.slice(0, 3) %> <%= c.code.slice(3) %></div>
+    <p class="muted small">Enséñalo en caja en cada compra</p>
+  </section>
+
+  <section class="public-box install" id="install" hidden>
+    <h2>Guarda tu tarjeta en el móvil</h2>
+    <div data-os="ios" hidden>
+      <ol>
+        <li>Pulsa el botón <strong>Compartir</strong> <span class="ios-share"><%- ui('share') %></span> de Safari.</li>
+        <li>Elige <strong>«Añadir a pantalla de inicio»</strong>.</li>
+        <li>Pulsa <strong>Añadir</strong>. ¡Listo! Aparecerá como una app.</li>
+      </ol>
+      <p class="muted small">Si estás en otro navegador (Chrome, Instagram…), abre este enlace en <strong>Safari</strong>.</p>
+    </div>
+    <div data-os="android" hidden>
+      <button class="btn brand big" id="install-btn" hidden>Añadir a la pantalla de inicio</button>
+      <ol id="android-manual">
+        <li>Abre el menú <strong>⋮</strong> del navegador.</li>
+        <li>Pulsa <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.</li>
+      </ol>
+    </div>
+    <div data-os="other" hidden><p>Abre esta página en tu móvil y guárdala en la pantalla de inicio. También puedes guardarla en marcadores.</p></div>
+  </section>
+
+  <details class="public-box small-print" id="borrar">
+    <summary>Privacidad y borrar mi tarjeta</summary>
+    <p class="small">Tus datos (nombre y teléfono) solo los usa <%= b.name %> para tu tarjeta de fidelidad. Cualquiera con este enlace puede ver tu tarjeta: no lo compartas.</p>
+    <form method="post" action="<%= base %>/delete" class="stack">
+      <label class="small">Escribe <strong>BORRAR</strong> para eliminar tu tarjeta y tus datos <input name="confirm" autocomplete="off"></label>
+      <button class="btn danger small">Borrar mi tarjeta</button>
+    </form>
+  </details>
+</main>
+<script src="/static/js/card.js"></script>
+<%- include('../partials/foot') %>
