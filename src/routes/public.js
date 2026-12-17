@@ -12,7 +12,8 @@ const TOKEN = /^[A-Za-z0-9_-]{16,40}$/;
 
 async function businessBySlug(req, res, next) {
   const b = await db.one('SELECT * FROM businesses WHERE slug = $1', [String(req.params.slug).toLowerCase()]);
-  if (!b || !b.active) return res.status(404).render('error', { title: 'No encontrado', message: 'Este programa de fidelidad no existe o no está activo.' });
+  if (!b) return res.status(404).render('error', { title: 'No encontrado', message: 'Este programa de fidelidad no existe.' });
+  if (!b.active) return res.status(404).render('error', { title: 'No disponible', message: 'Este programa de fidelidad está desactivado en este momento.' });
   req.biz = L.present(b);
   return next();
 }

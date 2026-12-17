@@ -35,10 +35,10 @@ async function applyFolder(dir, { staffEmail = null, onlyIfMissing = false } = {
   if (b && onlyIfMissing) return b;
   if (b) {
     b = await db.one(
-      `UPDATE businesses SET name=$1, stamps_required=$2, reward_text=$3, welcome_stamps=$4, design=$5
+      `UPDATE businesses SET name=$1, stamps_required=$2, reward_text=$3, welcome_stamps=$4, design=$5, active=TRUE
        WHERE id=$6 RETURNING *`,
       [cfg.name, stamps, cfg.reward_text, cfg.welcome_stamps || 0, design, b.id]);
-    console.log(`Actualizado: ${b.name}`);
+    console.log(`Actualizado y activo: ${b.name}`);
   } else {
     b = await db.one(
       `INSERT INTO businesses (slug, name, stamps_required, reward_text, welcome_stamps, design)
