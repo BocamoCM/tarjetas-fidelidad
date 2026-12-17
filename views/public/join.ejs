@@ -3,8 +3,8 @@
   <%- include('../partials/card', { b: b, state: sample }) %>
   <div id="have-card" class="flash flash-info" hidden>Ya tienes una tarjeta de <%= b.name %> en este móvil. <a href="#" id="have-card-link">Abrir mi tarjeta →</a></div>
   <section class="public-box">
-    <h1>Únete y consigue <%= b.reward_text.toLowerCase() %></h1>
-    <p class="muted">Acumula <%= b.stamps_required %> sellos y llévatelo.<% if (b.welcome_stamps) { %> ¡Y empiezas con <%= b.welcome_stamps %> de regalo!<% } %> Sin descargar ninguna app.</p>
+    <h1>Tu tarjeta de <%= b.name %></h1>
+    <p class="muted">Con <%= b.stamps_required %> sellos te llevas: <strong class="ink"><%= b.reward_text %></strong>.<% if (b.welcome_stamps) { %> Empiezas con <%= b.welcome_stamps %> de regalo.<% } %> No hace falta descargar ninguna app.</p>
     <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
     <form method="post" action="/b/<%= b.slug %>/join" class="stack">
       <label>Tu nombre <input name="name" value="<%= values.name || '' %>" required maxlength="80" autocomplete="name"></label>

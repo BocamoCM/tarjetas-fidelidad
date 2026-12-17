@@ -1,37 +1,35 @@
 <%- include('../partials/head') %>
 <%- include('../partials/nav') %>
-<section class="chapter">
-  <div class="chapter-in">
-  <p class="eyebrow">Administración</p>
-  <div class="row between wrap-row" style="margin-top:0">
-    <h1>Negocios</h1>
-    <a class="btn primary" href="/admin/businesses/new"><%- ui('plus') %>Nuevo negocio</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><b><%= businesses.length %></b><span>negocios</span></div>
-    <div class="stat"><b><%= totals.customers %></b><span>clientes</span></div>
-    <div class="stat"><b><%= totals.visits %></b><span>visitas (30 días)</span></div>
-    <div class="stat"><b><%= totals.redeems %></b><span>premios (30 días)</span></div>
-  </div>
-  </div>
-</section>
 <main class="wrap">
   <%- include('../partials/flash') %>
-  <% if (!businesses.length) { %>
-    <div class="empty card-box">
-      <h2>Aún no hay negocios</h2>
-      <p>Crea el primero: eliges una plantilla, le pones nombre y en un minuto tiene su tarjeta y su cartel con QR.</p>
-      <a class="btn primary" href="/admin/businesses/new">Crear negocio</a>
+  <header class="head">
+    <div>
+      <h1>Negocios</h1>
+      <dl class="figures">
+        <div><dt>Negocios</dt><dd><%= businesses.length %></dd></div>
+        <div><dt>Clientes</dt><dd><%= totals.customers %></dd></div>
+        <div><dt>Visitas, 30 días</dt><dd><%= totals.visits %></dd></div>
+        <div><dt>Premios, 30 días</dt><dd><%= totals.redeems %></dd></div>
+      </dl>
     </div>
+    <a class="btn primary" href="/admin/businesses/new"><%- ui('plus') %>Nuevo negocio</a>
+  </header>
+
+  <% if (!businesses.length) { %>
+    <section class="empty">
+      <h2>Todavía no hay ningún negocio</h2>
+      <p class="muted">Elige una plantilla, ponle nombre y en un minuto tendrá su tarjeta y su cartel con QR.</p>
+      <a class="btn primary" href="/admin/businesses/new">Crear el primero</a>
+    </section>
   <% } %>
-  <div class="biz-grid">
+
+  <div class="shelf">
     <% businesses.forEach(function (b) { %>
-      <a class="biz-item<%= b.active ? '' : ' off' %>" href="/admin/businesses/<%= b.id %>">
+      <a class="shelf-item<%= b.active ? '' : ' off' %>" href="/admin/businesses/<%= b.id %>">
         <%- include('../partials/card', { b: b, state: { filled: Math.min(3, b.stamps_required), required: b.stamps_required, rewards: 0 } }) %>
-        <div class="biz-meta">
-          <strong><%= b.name %></strong><% if (!b.active) { %> <span class="tag">desactivado</span><% } %>
-          <span class="muted">/b/<%= b.slug %></span>
-          <span class="muted"><%= b.customers %> clientes · <%= b.visits_30d %> visitas · <%= b.redeems_30d %> premios (30 d)</span>
+        <div class="shelf-meta">
+          <strong><%= b.name %></strong><% if (!b.active) { %> <span class="tag">Desactivado</span><% } %>
+          <span><%= b.customers %> clientes · <%= b.visits_30d %> visitas · <%= b.redeems_30d %> premios</span>
         </div>
       </a>
     <% }) %>

@@ -1,14 +1,16 @@
 <%- include('partials/head', { bodyClass: 'centered' }) %>
-<main class="box narrow">
-  <div class="brand big"><span class="brand-dot"></span><%= appName %></div>
-  <h1>Entrar</h1>
+<main class="login">
+  <span class="brand-mark big" aria-hidden="true"></span>
+  <h1>Inicia sesión en <%= appName %></h1>
   <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
   <form method="post" action="/login" class="stack">
     <input type="hidden" name="_csrf" value="<%= csrf %>">
     <input type="hidden" name="next" value="<%= next %>">
-    <label>Email <input type="email" name="email" value="<%= email %>" autocomplete="username" required autofocus></label>
-    <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
-    <button class="btn primary">Entrar</button>
+    <div class="group">
+      <label class="field"><span>Email</span><input type="email" name="email" value="<%= email %>" autocomplete="username" required autofocus></label>
+      <label class="field"><span>Contraseña</span><input type="password" name="password" autocomplete="current-password" required></label>
+    </div>
+    <button class="btn primary big">Continuar</button>
   </form>
 </main>
 <%- include('partials/foot') %>

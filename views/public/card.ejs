@@ -16,7 +16,7 @@
   <%- include('../partials/card', { b: b, state: state, holder: c.name, id: 'card' }) %>
 
   <div class="reward-banner" id="reward-banner" <% if (!state.rewards) { %>hidden<% } %>>
-    <%- ui('gift') %><span>Tienes un premio. Enseña este código en caja para conseguir <strong><%= b.reward_text.toLowerCase() %></strong>.</span>
+    <%- ui('gift') %><span>Premio disponible: <strong><%= b.reward_text %></strong>. Enseña este código en caja.</span>
   </div>
   <p class="remaining" id="remaining" <% if (state.rewards) { %>hidden<% } %>>Te <%= state.remaining === 1 ? 'falta' : 'faltan' %> <strong data-remaining><%= state.remaining %></strong> <%= state.remaining === 1 ? 'sello' : 'sellos' %> para tu premio</p>
 

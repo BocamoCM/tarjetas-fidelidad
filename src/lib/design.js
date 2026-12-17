@@ -41,7 +41,7 @@ const PRESETS = {
   gym: { label: 'Gimnasio', design: { bg_type: 'solid', finish: 'solid', bg_color: '#111315', text_color: '#ffffff', accent_color: '#ff453a', stamp_icon: 'bolt', stamp_shape: 'square', font: 'inter', radius: 16, pattern: 'grid', page_bg: '#e9eaec' } },
   natural: { label: 'Natural', design: { bg_type: 'solid', finish: 'solid', bg_color: '#e4ebe1', text_color: '#203a28', accent_color: '#3f6b4a', stamp_icon: 'leaf', stamp_shape: 'circle', font: 'system', radius: 22, pattern: 'none', page_bg: '#f6f8f4' } },
   minimal: { label: 'Minimal', design: { bg_type: 'solid', finish: 'solid', bg_color: '#ffffff', text_color: '#1d1d1f', accent_color: '#1d1d1f', stamp_icon: 'check', stamp_shape: 'circle', font: 'system', radius: 22, pattern: 'none', page_bg: '#f5f5f7' } },
-  glass: { label: 'Cristal', design: { bg_type: 'solid', finish: 'glass', bg_color: '#ffffff', text_color: '#1d1d1f', accent_color: '#0071e3', stamp_icon: 'star', stamp_shape: 'circle', font: 'system', radius: 26, pattern: 'none', page_bg: '#c9d3de' } },
+  glass: { label: 'Cristal', design: { bg_type: 'solid', finish: 'glass', bg_color: '#ffffff', text_color: '#1d1d1f', accent_color: '#1d1d1f', stamp_icon: 'star', stamp_shape: 'circle', font: 'system', radius: 26, pattern: 'none', page_bg: '#c9d3de' } },
 };
 
 const HEX = /^#[0-9a-f]{6}$/i;

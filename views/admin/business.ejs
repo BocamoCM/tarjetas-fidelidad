@@ -1,26 +1,24 @@
 <%- include('../partials/head') %>
 <%- include('../partials/nav', { isAdminPage: true }) %>
 <% var d = b.design; %>
-<section class="chapter">
-  <div class="chapter-in">
-  <p><a class="back" href="/admin"><%- ui('chevron') %>Negocios</a></p>
-  <div class="row between wrap-row" style="margin-top:var(--space-4)">
-    <h1><%= b.name %> <% if (!b.active) { %><span class="tag">desactivado</span><% } %></h1>
-    <div class="row">
-      <a class="btn" href="/b/<%= b.slug %>" target="_blank" rel="noopener">Página de alta <%- ui('external') %></a>
-      <a class="btn primary" href="/admin/businesses/<%= b.id %>/panel">Abrir panel del negocio</a>
-    </div>
-  </div>
-  <div class="stats small">
-    <div class="stat"><b><%= stats.customers %></b><span>clientes</span></div>
-    <div class="stat"><b><%= stats.active_30d %></b><span>activos 30 d</span></div>
-    <div class="stat"><b><%= stats.stamps_30d %></b><span>sellos 30 d</span></div>
-    <div class="stat"><b><%= stats.redeems_30d %></b><span>premios 30 d</span></div>
-  </div>
-  </div>
-</section>
 <main class="wrap">
   <%- include('../partials/flash') %>
+  <p><a class="back" href="/admin"><%- ui('chevron') %>Negocios</a></p>
+  <header class="head">
+    <div>
+      <h1><%= b.name %><% if (!b.active) { %> <span class="tag">Desactivado</span><% } %></h1>
+      <dl class="figures">
+        <div><dt>Clientes</dt><dd><%= stats.customers %></dd></div>
+        <div><dt>Activos, 30 días</dt><dd><%= stats.active_30d %></dd></div>
+        <div><dt>Sellos, 30 días</dt><dd><%= stats.stamps_30d %></dd></div>
+        <div><dt>Premios, 30 días</dt><dd><%= stats.redeems_30d %></dd></div>
+      </dl>
+    </div>
+    <div class="row wrap-row">
+      <a class="btn" href="/b/<%= b.slug %>" target="_blank" rel="noopener">Página de alta<%- ui('external') %></a>
+      <a class="btn primary" href="/admin/businesses/<%= b.id %>/panel">Abrir su panel</a>
+    </div>
+  </header>
 
   <nav class="tabs">
     <a href="?tab=design" class="<%= tab === 'design' ? 'on' : '' %>"><%- ui('palette') %>Diseño</a>
@@ -32,7 +30,7 @@
   <% if (tab === 'design') { %>
   <div class="editor">
     <form class="editor-form stack" method="post" action="/admin/businesses/<%= b.id %>/design?_csrf=<%= encodeURIComponent(csrf) %>" enctype="multipart/form-data" id="design-form">
-      <section class="card-box stack">
+      <section class="opt">
         <h2>Plantillas rápidas</h2>
         <div class="chips">
           <% Object.keys(opts.PRESETS).forEach(function (k) { %>
@@ -41,7 +39,7 @@
         </div>
       </section>
 
-      <section class="card-box stack">
+      <section class="opt">
         <h2>Logo y cabecera</h2>
         <div class="row">
           <% if (b.logo_path) { %><img src="<%= b.logo_path %>" class="thumb" alt="Logo actual"><% } %>
@@ -57,7 +55,7 @@
         </label>
       </section>
 
-      <section class="card-box stack">
+      <section class="opt">
         <h2>Fondo</h2>
         <div class="seg">
           <% Object.keys(opts.BG_TYPES).forEach(function (k) { %>
@@ -86,7 +84,7 @@
         <label>Esquinas redondeadas <input type="range" name="radius" min="0" max="36" value="<%= d.radius %>"></label>
       </section>
 
-      <section class="card-box stack">
+      <section class="opt">
         <h2>Textos y sellos</h2>
         <div class="grid2">
           <label>Color del texto <input type="color" name="text_color" value="<%= d.text_color %>"></label>
@@ -112,8 +110,7 @@
 
     <aside class="editor-preview">
       <div class="phone" id="phone" style="<%= b.style %>">
-        <div class="phone-label">Vista previa</div>
-        <div class="phone-stage">
+                <div class="phone-stage">
         <%- include('../partials/card', { b: b, state: sample, holder: 'Lucía M.', id: 'preview' }) %>
         </div>
         <div class="preview-steps">

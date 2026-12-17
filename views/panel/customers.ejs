@@ -1,28 +1,27 @@
 <%- include('../partials/head') %>
 <%- include('../partials/nav') %>
-<main class="wrap">
+<main class="wrap narrow">
   <%- include('../partials/flash') %>
-  <div class="row between wrap-row">
+  <p><a class="back" href="/panel"><%- ui('chevron') %><%= b.name %></a></p>
+  <header class="head">
     <h1>Clientes</h1>
-    <div class="row">
-      <a class="btn" href="/panel/customers.csv"><%- ui('download') %>Exportar CSV</a>
-      <a class="btn primary" href="/panel/customers/new"><%- ui('plus') %>Nuevo cliente</a>
-    </div>
-  </div>
+    <a class="btn" href="/panel/customers.csv"><%- ui('download') %>CSV</a>
+  </header>
   <form class="search" method="get">
+    <%- ui('search') %>
     <input type="search" name="q" value="<%= q %>" placeholder="Nombre, teléfono, email o código" autofocus>
-    <button class="btn">Buscar</button>
   </form>
-  <% if (!customers.length) { %><p class="muted"><%= q ? 'Sin resultados.' : 'Todavía no hay clientes.' %></p><% } %>
-  <div class="list">
+  <% if (!customers.length) { %><p class="muted"><%= q ? 'Sin resultados.' : 'Todavía no hay clientes.' %></p><% } else { %>
+  <div class="group">
     <% customers.forEach(function (c) { var full = c.stamps >= b.stamps_required; %>
-      <a class="list-row" href="/panel/customers/<%= c.id %>">
-        <div><strong><%= c.name %></strong><br><span class="muted"><%= c.phone || c.email || 'sin contacto' %> · <code><%= c.code %></code></span></div>
-        <div class="right">
-          <span class="pill<%= full ? ' gold' : '' %>"><%= full ? 'Premio' : (c.stamps % b.stamps_required) + '/' + b.stamps_required %></span>
-        </div>
+      <a class="row-link" href="/panel/customers/<%= c.id %>">
+        <span class="two-line"><strong><%= c.name %></strong><small><%= c.phone || c.email || 'Sin contacto' %> · <%= c.code %></small></span>
+        <% if (full) { %><span class="badge">Premio</span><% } else { %><span class="muted num"><%= c.stamps % b.stamps_required %>/<%= b.stamps_required %></span><% } %>
+        <%- ui('chevron', 'i chev') %>
       </a>
     <% }) %>
   </div>
+  <% } %>
+  <a class="btn big" href="/panel/customers/new" style="margin-top:var(--s5)"><%- ui('person_add') %>Dar de alta a un cliente</a>
 </main>
 <%- include('../partials/foot') %>

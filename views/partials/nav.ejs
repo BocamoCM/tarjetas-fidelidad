@@ -1,13 +1,15 @@
 <header class="topbar">
-  <a class="brand" href="/"><span class="brand-dot"></span><%= appName %></a>
-  <nav>
-    <% if (user && user.role === 'admin') { %>
-      <a href="/admin" class="<%= path.startsWith('/admin') || path === '/' ? 'on' : '' %>">Negocios</a>
-    <% } %>
-    <% if (locals.business) { %>
-      <a href="/panel" class="<%= path === '/' && !locals.isAdminPage ? 'on' : '' %>"><%= business.name %></a>
-    <% } %>
-    <a href="/cuenta">Cuenta</a>
-    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linklike">Salir</button></form>
-  </nav>
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><%= appName %></a>
+    <nav>
+      <% if (user && user.role === 'admin') { %>
+        <a href="/admin" class="<%= path.startsWith('/admin') || (path === '/' && !locals.business) ? 'on' : '' %>">Negocios</a>
+      <% } %>
+      <% if (locals.business) { %>
+        <a href="/panel" class="on"><%= business.name %></a>
+      <% } %>
+      <a href="/cuenta">Cuenta</a>
+      <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linklike">Salir</button></form>
+    </nav>
+  </div>
 </header>

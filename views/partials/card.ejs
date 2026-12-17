@@ -1,9 +1,8 @@
 <%#
-  Tarjeta de fidelidad. Parámetros:
+  Tarjeta de fidelidad con la estructura de un pase de Apple Wallet.
     b      negocio presentado (b.design, b.style, b.logo_path…)
     state  { filled, required, rewards }
     holder nombre del cliente (opcional)
-    code   código corto (opcional)
     id     id del elemento (opcional)
 %>
 <%
@@ -21,6 +20,10 @@
       <div class="lcard-name" <% if (!showName) { %>hidden<% } %>><%= b.name %></div>
       <div class="lcard-tagline" <% if (!d.tagline) { %>hidden<% } %>><%= d.tagline %></div>
     </div>
+    <div class="lcard-field right">
+      <div class="lcard-label">Sellos</div>
+      <div class="lcard-count"><span data-filled><%= state.filled %></span>/<%= req %></div>
+    </div>
   </div>
   <div class="lcard-stamps" style="--cols:<%= cols %>">
     <% for (var i = 0; i < req; i++) { %>
@@ -30,13 +33,15 @@
     <% } %>
   </div>
   <div class="lcard-foot">
-    <div>
+    <div class="lcard-field">
       <div class="lcard-label">Premio</div>
-      <div class="lcard-reward"><%= b.reward_text %></div>
+      <div class="lcard-value"><%= b.reward_text %></div>
     </div>
-    <div class="lcard-right">
-      <% if (locals.holder) { %><div class="lcard-holder"><%= holder %></div><% } %>
-      <div class="lcard-count"><span data-filled><%= state.filled %></span>/<%= req %></div>
+    <% if (locals.holder) { %>
+    <div class="lcard-field right">
+      <div class="lcard-label">Cliente</div>
+      <div class="lcard-value"><%= holder %></div>
     </div>
+    <% } %>
   </div>
 </div>
